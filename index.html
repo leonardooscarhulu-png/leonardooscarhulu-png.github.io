@@ -6,13 +6,97 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Personal portfolio of Leonardo Oscar Hulu, Informatics Student and Aspiring Developer.">
     <meta name="theme-color" content="#FAF9F3">
+
     <title>Leonardo Oscar Hulu | Creative Developer</title>
 
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .certificate-dynamic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .certificate-dynamic-card {
+            background: #fff;
+            border: 1px solid #e5eadd;
+            border-radius: 18px;
+            padding: 22px;
+            transition: .25s ease;
+        }
+
+        .certificate-dynamic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(38, 59, 43, .08);
+        }
+
+        .certificate-dynamic-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .certificate-dynamic-card h3 {
+            font-size: 17px;
+            margin-bottom: 9px;
+            color: #263B2B;
+        }
+
+        .certificate-dynamic-card p {
+            color: #68766B;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 17px;
+        }
+
+        .certificate-dynamic-link {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 9px;
+            background: #263B2B;
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .certificate-dynamic-link:hover {
+            background: #173B57;
+        }
+
+        .project-dynamic-link {
+            display: inline-block;
+            margin-top: 17px;
+            color: #173B57;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .project-dynamic-link:hover {
+            text-decoration: underline;
+        }
+
+        .portfolio-empty {
+            background: #fff;
+            border: 1px solid #e5eadd;
+            border-radius: 18px;
+            padding: 28px;
+            color: #68766B;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .profile-placeholder img {
+            object-fit: cover;
+        }
+    </style>
 </head>
 
 <body>
@@ -50,9 +134,9 @@
             <p class="eyebrow">HELLO, I'M</p>
 
             <h1 class="hero-name">
-                <span class="animated-name" data-text="Leonardo">Leonardo</span>
-                <br>
-                <span class="animated-name accent" data-text="Oscar Hulu.">Oscar Hulu.</span>
+                <span class="animated-name" id="heroFirstName" data-text="Leonardo">Leonardo</span>
+                <br id="heroNameBreak">
+                <span class="animated-name accent" id="heroLastName" data-text="Oscar Hulu.">Oscar Hulu.</span>
             </h1>
 
             <h2>
@@ -60,7 +144,7 @@
                 <span class="typed-role" id="typedRole">Informatics Student</span>
             </h2>
 
-            <p class="hero-description">
+            <p class="hero-description" id="heroDescription">
                 Passionate about technology, coding, and creating
                 digital experiences that make a difference.
                 Always curious, always learning, always building.
@@ -72,9 +156,15 @@
             </div>
 
             <div class="hero-socials">
-                <a href="https://github.com/leonardooscarhulu-png" target="_blank" rel="noopener noreferrer">
+                <a
+                    id="heroGithub"
+                    href="https://github.com/leonardooscarhulu-png"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
                     GitHub ↗
                 </a>
+
                 <a href="#contact">Contact ↗</a>
             </div>
 
@@ -86,17 +176,20 @@
             <div class="decor decor-two"></div>
 
             <div class="profile-placeholder" id="heroProfile">
+
                 <img
+                    id="profileImage"
                     src="profile.jpg"
                     alt="Foto profil Leonardo Oscar Hulu"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    style="display:none;"
                 >
 
-                <div class="profile-fallback">
+                <div class="profile-fallback" id="profileFallback">
                     <span class="profile-icon">✳</span>
                     <p>YOUR PHOTO<br>GOES HERE</p>
                     <small>Photo is optional</small>
                 </div>
+
             </div>
 
             <div class="floating-card">
@@ -121,14 +214,16 @@
         </div>
 
         <div class="about-content">
+
             <p>
-                Hello! I'm Leonardo Oscar Hulu, an Informatics
-                student at Universitas Prima Indonesia.
+                Hello! I'm
+                <strong id="aboutName">Leonardo Oscar Hulu</strong>,
+                an Informatics student at Universitas Prima Indonesia.
                 I have an interest in software development,
                 web technology, and exploring new things in IT.
             </p>
 
-            <p>
+            <p id="aboutDescription">
                 I believe that every project is an opportunity
                 to learn, improve my skills, and turn ideas
                 into something useful.
@@ -140,6 +235,7 @@
                 <p>Faculty of Science and Technology</p>
                 <p>Informatics Engineering</p>
             </div>
+
         </div>
 
     </section>
@@ -169,7 +265,7 @@
             <h2>Things I've<br><span>been building.</span></h2>
         </div>
 
-        <div class="projects-grid">
+        <div class="projects-grid" id="projectsGrid">
 
             <article class="project-card project-green">
                 <span class="project-number">PROJECT 01</span>
@@ -206,10 +302,14 @@
             <h2>Learning never<br><span>stops.</span></h2>
         </div>
 
-        <div class="certificate-placeholder">
-            <span>✦</span>
-            <h3>My Learning Journey</h3>
-            <p>My Dicoding certificates and other achievements will be displayed here.</p>
+        <div id="certificateContent">
+
+            <div class="certificate-placeholder">
+                <span>✦</span>
+                <h3>My Learning Journey</h3>
+                <p>My Dicoding certificates and other achievements will be displayed here.</p>
+            </div>
+
         </div>
 
     </section>
@@ -225,7 +325,11 @@
             collaboration, and new opportunities.
         </p>
 
-        <a href="mailto:your-email@example.com" class="primary-button">
+        <a
+            href="mailto:your-email@example.com"
+            class="primary-button"
+            id="contactEmail"
+        >
             Send Me an Email ↗
         </a>
 
@@ -236,12 +340,299 @@
 <footer>
     <a href="#home" class="logo">LOH<span>.</span></a>
 
-    <p>Designed & built by Leonardo Oscar Hulu © <span id="currentYear">2026</span></p>
+    <p>
+        Designed & built by
+        <span id="footerName">Leonardo Oscar Hulu</span>
+        © <span id="currentYear">2026</span>
+    </p>
 
     <a href="#home">Back to top ↑</a>
 </footer>
 
 <script src="script.js"></script>
+
+<script>
+    function getAssetPath(path) {
+        if (!path) return "";
+
+        const value = String(path).trim();
+
+        if (/^https?:\/\//i.test(value) || /^data:/i.test(value)) {
+            return value;
+        }
+
+        return value
+            .split("/")
+            .map(part => encodeURIComponent(part))
+            .join("/");
+    }
+
+    function createElement(tag, className, content) {
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        if (content !== undefined) {
+            element.textContent = content;
+        }
+
+        return element;
+    }
+
+    async function loadPortfolio() {
+        try {
+            const response = await fetch(
+                "portfolio-data.json?v=" + Date.now(),
+                { cache: "no-store" }
+            );
+
+            if (!response.ok) {
+                throw new Error("portfolio-data.json tidak ditemukan.");
+            }
+
+            const data = await response.json();
+
+            loadProfile(data.profile || {});
+            renderProjects(data.projects || []);
+            renderCertificates(data.certificates || []);
+
+        } catch (error) {
+            console.error("Gagal memuat data portofolio:", error);
+        }
+    }
+
+    function loadProfile(profile) {
+
+        const fullName = profile.name || "Leonardo Oscar Hulu";
+        const nameParts = fullName.trim().split(/\s+/);
+
+        const firstName = nameParts.shift() || "Leonardo";
+        const lastName = nameParts.join(" ");
+
+        const firstElement = document.getElementById("heroFirstName");
+        const lastElement = document.getElementById("heroLastName");
+        const nameBreak = document.getElementById("heroNameBreak");
+
+        firstElement.dataset.text = firstName;
+        firstElement.textContent = firstName;
+
+        lastElement.dataset.text = lastName ? lastName + "." : "";
+        lastElement.textContent = lastName ? lastName + "." : "";
+
+        lastElement.style.display = lastName ? "inline" : "none";
+        nameBreak.style.display = lastName ? "block" : "none";
+
+        document.getElementById("aboutName").textContent = fullName;
+        document.getElementById("footerName").textContent = fullName;
+
+        if (profile.description) {
+            document.getElementById("heroDescription").textContent =
+                profile.description;
+
+            document.getElementById("aboutDescription").textContent =
+                profile.description;
+        }
+
+        if (profile.github) {
+            document.getElementById("heroGithub").href = profile.github;
+        }
+
+        const emailButton = document.getElementById("contactEmail");
+
+        if (profile.email) {
+            emailButton.href = "mailto:" + profile.email;
+            emailButton.style.display = "inline-flex";
+        } else {
+            emailButton.style.display = "none";
+        }
+
+        loadProfilePhoto(profile.photo);
+    }
+
+    function loadProfilePhoto(photo) {
+
+        const image = document.getElementById("profileImage");
+        const fallback = document.getElementById("profileFallback");
+
+        image.style.display = "none";
+        fallback.style.display = "flex";
+
+        if (!photo) {
+            return;
+        }
+
+        image.onload = function () {
+            image.style.display = "block";
+            fallback.style.display = "none";
+        };
+
+        image.onerror = function () {
+            image.style.display = "none";
+            fallback.style.display = "flex";
+
+            console.error("Foto profil tidak ditemukan:", photo);
+        };
+
+        image.src = getAssetPath(photo) + "?v=" + Date.now();
+    }
+
+    function renderProjects(projects) {
+
+        if (!Array.isArray(projects) || projects.length === 0) {
+            return;
+        }
+
+        const container = document.getElementById("projectsGrid");
+        container.replaceChildren();
+
+        const colors = [
+            "project-green",
+            "project-blue",
+            "project-cream"
+        ];
+
+        projects.forEach((project, index) => {
+
+            const card = createElement(
+                "article",
+                "project-card " + colors[index % colors.length]
+            );
+
+            card.appendChild(
+                createElement(
+                    "span",
+                    "project-number",
+                    "PROJECT " + String(index + 1).padStart(2, "0")
+                )
+            );
+
+            card.appendChild(
+                createElement("div", "project-symbol", "⌘")
+            );
+
+            card.appendChild(
+                createElement(
+                    "h3",
+                    "",
+                    project.title || project.name || "Project"
+                )
+            );
+
+            card.appendChild(
+                createElement(
+                    "p",
+                    "",
+                    project.description || ""
+                )
+            );
+
+            const technologies = Array.isArray(project.technologies)
+                ? project.technologies.join(" · ")
+                : (project.technologies || project.tech || "");
+
+            card.appendChild(
+                createElement("div", "project-tags", technologies)
+            );
+
+            if (project.link || project.url) {
+
+                const link = createElement(
+                    "a",
+                    "project-dynamic-link",
+                    "View Project ↗"
+                );
+
+                link.href = project.link || project.url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                card.appendChild(link);
+            }
+
+            container.appendChild(card);
+        });
+    }
+
+    function renderCertificates(certificates) {
+
+        if (!Array.isArray(certificates) || certificates.length === 0) {
+            return;
+        }
+
+        const container = document.getElementById("certificateContent");
+        container.replaceChildren();
+
+        const grid = createElement("div", "certificate-dynamic-grid");
+
+        certificates.forEach(certificate => {
+
+            const card = createElement(
+                "article",
+                "certificate-dynamic-card"
+            );
+
+            card.appendChild(
+                createElement("div", "certificate-dynamic-icon", "🏆")
+            );
+
+            card.appendChild(
+                createElement(
+                    "h3",
+                    "",
+                    certificate.title || "Certificate"
+                )
+            );
+
+            const detail = [
+                certificate.issuer || "",
+                certificate.date || ""
+            ].filter(Boolean).join(" · ");
+
+            card.appendChild(
+                createElement("p", "", detail || "Certificate Achievement")
+            );
+
+            const file = certificate.file;
+
+            if (file) {
+
+                const link = createElement(
+                    "a",
+                    "certificate-dynamic-link",
+                    "View Certificate ↗"
+                );
+
+                link.href = getAssetPath(file);
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                card.appendChild(link);
+
+            } else if (certificate.link) {
+
+                const link = createElement(
+                    "a",
+                    "certificate-dynamic-link",
+                    "View Certificate ↗"
+                );
+
+                link.href = certificate.link;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                card.appendChild(link);
+            }
+
+            grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+    }
+
+    loadPortfolio();
+</script>
 
 </body>
 </html>
