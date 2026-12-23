@@ -135,6 +135,7 @@ button {
     background: #78A842;
     border-radius: 50%;
     box-shadow: 0 0 0 5px rgba(120, 168, 66, 0.15);
+    animation: pulse 2s infinite;
 }
 
 .eyebrow,
@@ -153,9 +154,20 @@ button {
     margin: 15px 0 22px;
 }
 
-.hero h1 span,
-.section-heading h2 span {
+.hero h1 .animated-name {
+    display: inline-block;
+    color: var(--text);
+}
+
+.hero h1 .animated-name.accent {
     color: #83A84F;
+}
+
+.animated-name .letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(35px) rotate(5deg);
+    animation: letterReveal 0.65s forwards;
 }
 
 .hero h2 {
@@ -163,6 +175,13 @@ button {
     line-height: 1.5;
     color: var(--navy);
     font-weight: 700;
+}
+
+.typed-role {
+    color: #719A3D;
+    border-right: 2px solid var(--green-dark);
+    padding-right: 4px;
+    animation: cursorBlink 0.8s infinite;
 }
 
 .hero-description {
@@ -217,6 +236,12 @@ button {
     color: var(--muted);
     border-bottom: 1px solid var(--green);
     padding-bottom: 5px;
+    transition: 0.3s;
+}
+
+.hero-socials a:hover {
+    color: var(--navy);
+    transform: translateY(-3px);
 }
 
 .hero-visual {
@@ -225,11 +250,13 @@ button {
     justify-content: center;
     align-items: center;
     position: relative;
+    perspective: 1000px;
 }
 
 .decor {
     position: absolute;
     border-radius: 50%;
+    pointer-events: none;
 }
 
 .decor-one {
@@ -238,6 +265,7 @@ button {
     background: var(--green);
     top: 45px;
     right: 10px;
+    animation: decorFloat 7s ease-in-out infinite;
 }
 
 .decor-two {
@@ -247,6 +275,7 @@ button {
     bottom: 15px;
     left: 0;
     opacity: 0.9;
+    animation: decorFloat 9s ease-in-out infinite reverse;
 }
 
 .profile-placeholder {
@@ -263,6 +292,32 @@ button {
     align-items: center;
     text-align: center;
     box-shadow: 0 25px 60px rgba(23, 59, 87, 0.12);
+    animation: profileFloat 5s ease-in-out infinite;
+    transition: box-shadow 0.4s;
+}
+
+.profile-placeholder:hover {
+    box-shadow: 0 30px 70px rgba(23, 59, 87, 0.22);
+}
+
+.profile-placeholder img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.profile-fallback {
+    display: none;
+    position: absolute;
+    inset: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: inherit;
+    background: linear-gradient(145deg, #DDE8B5, #B9D9E8);
 }
 
 .profile-icon {
@@ -296,6 +351,7 @@ button {
     padding: 15px 18px;
     border-radius: 16px;
     box-shadow: 0 15px 40px rgba(0,0,0,0.09);
+    animation: cardFloat 4s ease-in-out infinite;
 }
 
 .floating-card > span {
@@ -343,6 +399,10 @@ button {
     margin-top: 20px;
 }
 
+.section-heading h2 span {
+    color: #83A84F;
+}
+
 .about-content > p {
     color: #526354;
     line-height: 1.9;
@@ -356,6 +416,12 @@ button {
     background: white;
     border-radius: var(--radius);
     border-left: 5px solid var(--blue);
+    transition: 0.3s;
+}
+
+.education-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(38, 59, 43, 0.08);
 }
 
 .education-card span {
@@ -402,6 +468,7 @@ button {
 
 .skill-card:hover {
     transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(38, 59, 43, 0.08);
 }
 
 .skill-card span {
@@ -433,6 +500,7 @@ button {
 
 .project-card:hover {
     transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(38, 59, 43, 0.10);
 }
 
 .project-green {
@@ -489,6 +557,12 @@ button {
     border: 2px dashed #B6C99A;
     border-radius: var(--radius);
     text-align: center;
+    transition: 0.3s;
+}
+
+.certificate-placeholder:hover {
+    background: var(--green-light);
+    border-color: var(--green);
 }
 
 .certificate-placeholder span {
@@ -549,6 +623,79 @@ footer > a:last-child {
     color: #D5E3D0;
 }
 
+/* Scroll reveal */
+
+.section-heading,
+.about-content,
+.skill-card,
+.project-card,
+.certificate-placeholder {
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Animations */
+
+@keyframes letterReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+@keyframes profileFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes decorFloat {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(15px, -20px);
+    }
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 5px rgba(120, 168, 66, 0.15);
+    }
+    50% {
+        box-shadow: 0 0 0 9px rgba(120, 168, 66, 0.04);
+    }
+}
+
+@keyframes cursorBlink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+/* Responsive */
+
 @media (max-width: 950px) {
     .navbar {
         padding: 18px 5%;
@@ -576,6 +723,16 @@ footer > a:last-child {
 
     .projects-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .decor-one {
+        width: 290px;
+        height: 290px;
+    }
+
+    .decor-two {
+        width: 190px;
+        height: 190px;
     }
 }
 
@@ -624,6 +781,10 @@ footer > a:last-child {
         letter-spacing: -4px;
     }
 
+    .hero h2 {
+        font-size: 19px;
+    }
+
     .hero-visual {
         min-height: 410px;
     }
@@ -666,9 +827,48 @@ footer > a:last-child {
 
     .hero h1 {
         font-size: 53px;
+        letter-spacing: -3px;
     }
 
     .section {
         padding: 75px 6%;
+    }
+
+    .profile-placeholder {
+        width: 235px;
+        height: 315px;
+    }
+
+    .decor-one {
+        width: 250px;
+        height: 250px;
+    }
+
+    .decor-two {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .animated-name .letter {
+        opacity: 1;
+        transform: none;
     }
 }
