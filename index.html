@@ -4,634 +4,1581 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal portfolio of Leonardo Oscar Hulu, Informatics Student and Aspiring Developer.">
     <meta name="theme-color" content="#FAF9F3">
-
-    <title>Leonardo Oscar Hulu | Creative Developer</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Admin Dashboard | Leonardo Portfolio</title>
 
     <style>
-        .certificate-dynamic-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-            margin-top: 25px;
+        :root {
+            --green: #A8C66C;
+            --green-dark: #263B2B;
+            --green-light: #EAF2D7;
+            --blue: #87CEEB;
+            --blue-light: #E1F3FA;
+            --navy: #173B57;
+            --cream: #FAF9F3;
+            --white: #FFFFFF;
+            --text: #25342B;
+            --muted: #68766B;
+            --border: #E5EADD;
+            --danger: #B93A3A;
         }
 
-        .certificate-dynamic-card {
-            background: #fff;
-            border: 1px solid #e5eadd;
-            border-radius: 18px;
-            padding: 22px;
-            transition: .25s ease;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
         }
 
-        .certificate-dynamic-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 28px rgba(38, 59, 43, .08);
+        body {
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
         }
 
-        .certificate-dynamic-icon {
-            font-size: 30px;
-            margin-bottom: 15px;
+        button, input, textarea {
+            font: inherit;
         }
 
-        .certificate-dynamic-card h3 {
-            font-size: 17px;
-            margin-bottom: 9px;
-            color: #263B2B;
+        .header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 19px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
         }
 
-        .certificate-dynamic-card p {
-            color: #68766B;
-            font-size: 13px;
-            line-height: 1.7;
-            margin-bottom: 17px;
-        }
-
-        .certificate-dynamic-link {
-            display: inline-block;
-            padding: 10px 15px;
-            border-radius: 9px;
-            background: #263B2B;
-            color: white;
+        .logo {
+            color: var(--green-dark);
+            font-size: 22px;
+            font-weight: 800;
             text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--blue);
+        }
+
+        .back-link {
+            color: var(--navy);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .login-wrapper {
+            max-width: 460px;
+            margin: 65px auto;
+        }
+
+        .login-card, .card, .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 27px;
+        }
+
+        .login-card h1 {
+            color: var(--green-dark);
+            margin-bottom: 10px;
+            font-size: 27px;
+        }
+
+        .login-card > p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome small {
+            color: var(--muted);
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .welcome h1 {
+            color: var(--green-dark);
+            font-size: clamp(28px, 5vw, 39px);
+            margin: 12px 0;
+        }
+
+        .welcome p {
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 17px;
+            padding: 9px 14px;
+            border-radius: 30px;
+            background: var(--green-light);
+            color: var(--green-dark);
             font-size: 12px;
             font-weight: 700;
         }
 
-        .certificate-dynamic-link:hover {
-            background: #173B57;
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #65A34B;
         }
 
-        .project-dynamic-link {
-            display: inline-block;
-            margin-top: 17px;
-            color: #173B57;
+        .section-title {
+            color: var(--green-dark);
+            margin: 30px 0 18px;
+            font-size: 21px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            transition: .25s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(38, 59, 43, .08);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: var(--green-light);
+            font-size: 24px;
+            margin-bottom: 17px;
+        }
+
+        .card:nth-child(even) .card-icon {
+            background: var(--blue-light);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 10px;
+            background: var(--green-dark);
+            color: white;
+            text-decoration: none;
             font-size: 13px;
             font-weight: 700;
-            text-decoration: none;
+            cursor: pointer;
+            transition: .2s;
         }
 
-        .project-dynamic-link:hover {
-            text-decoration: underline;
+        .button:hover {
+            background: var(--navy);
+            transform: translateY(-2px);
         }
 
-        .portfolio-empty {
-            background: #fff;
-            border: 1px solid #e5eadd;
-            border-radius: 18px;
-            padding: 28px;
-            color: #68766B;
-            text-align: center;
+        .button.blue {
+            background: var(--navy);
+        }
+
+        .button.secondary {
+            background: #EDF0E8;
+            color: var(--green-dark);
+        }
+
+        .button.danger {
+            background: #FCE8E7;
+            color: var(--danger);
+        }
+
+        .button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .panel {
+            display: none;
+            animation: appear .3s ease;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .panel-heading {
+            margin-bottom: 25px;
+        }
+
+        .panel-heading h2 {
+            color: var(--green-dark);
+            margin-bottom: 9px;
+        }
+
+        .panel-heading p {
+            color: var(--muted);
+            font-size: 14px;
             line-height: 1.7;
         }
 
-        .profile-placeholder img {
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-bottom: 18px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            color: var(--green-dark);
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #DCE4D7;
+            border-radius: 11px;
+            outline: none;
+            background: white;
+            color: var(--text);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(135, 206, 235, .18);
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .upload-area {
+            padding: 35px 20px;
+            text-align: center;
+            background: #F4FBFD;
+            border: 2px dashed #A9D7E9;
+            border-radius: 17px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            background: var(--blue-light);
+            border-color: var(--navy);
+        }
+
+        .upload-area h3 {
+            color: var(--navy);
+            margin: 10px 0;
+            font-size: 17px;
+        }
+
+        .upload-area p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .upload-area strong {
+            color: var(--navy);
+        }
+
+        .upload-icon {
+            font-size: 37px;
+        }
+
+        .upload-area input {
+            display: none;
+        }
+
+        .preview-box {
+            display: none;
+            align-items: center;
+            gap: 15px;
+            margin-top: 17px;
+            padding: 14px;
+            background: #F7F9F4;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .preview-box.show {
+            display: flex;
+        }
+
+        .preview-box img {
+            width: 85px;
+            height: 85px;
             object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .preview-info {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .preview-info small {
+            color: var(--muted);
+            display: block;
+            margin-top: 6px;
+        }
+
+        .message {
+            display: none;
+            margin-top: 17px;
+            padding: 14px;
+            border-radius: 11px;
+            background: var(--green-light);
+            color: var(--green-dark);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .message.error {
+            background: #FCE8E7;
+            color: var(--danger);
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 23px;
+        }
+
+        .record-list {
+            display: grid;
+            gap: 13px;
+            margin-top: 22px;
+        }
+
+        .record-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            background: #F8FAF5;
+            border-radius: 13px;
+        }
+
+        .record-info {
+            min-width: 0;
+        }
+
+        .record-info strong {
+            display: block;
+            margin-bottom: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .record-info small {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .record-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            background: #F8FAF5;
+            border-radius: 13px;
+            font-size: 14px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .user-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 17px;
+            border-radius: 13px;
+            background: white;
+            border: 1px solid var(--border);
+            margin-bottom: 25px;
+        }
+
+        .user-bar small {
+            color: var(--muted);
+        }
+
+        .notice {
+            padding: 19px;
+            margin-top: 25px;
+            border-radius: 14px;
+            background: var(--blue-light);
+            color: var(--navy);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .header {
+                padding: 17px 5%;
+            }
+
+            .container {
+                margin: 28px auto;
+                padding: 0 16px;
+            }
+
+            .grid, .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .login-card, .panel, .card {
+                padding: 20px;
+            }
+
+            .record-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<header class="navbar">
-    <a href="#home" class="logo">LOH<span>.</span></a>
-
-    <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#certificates">Certificates</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
-    <a href="#contact" class="nav-button">Let's Talk ↗</a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-        ☰
-    </button>
+<header class="header">
+    <a href="admin.html" class="logo">Leonardo<span>.</span> Admin</a>
+    <a href="index.html" class="back-link">← Lihat Portfolio</a>
 </header>
 
-<main>
+<main class="container">
 
-    <section class="hero section" id="home">
-
-        <div class="hero-content">
-
-            <div class="availability">
-                <span class="status-dot"></span>
-                Welcome to my creative space
-            </div>
-
-            <p class="eyebrow">HELLO, I'M</p>
-
-            <h1 class="hero-name">
-                <span class="animated-name" id="heroFirstName" data-text="Leonardo">Leonardo</span>
-                <br id="heroNameBreak">
-                <span class="animated-name accent" id="heroLastName" data-text="Oscar Hulu.">Oscar Hulu.</span>
-            </h1>
-
-            <h2>
-                <span>I'm a </span>
-                <span class="typed-role" id="typedRole">Informatics Student</span>
-            </h2>
-
-            <p class="hero-description" id="heroDescription">
-                Passionate about technology, coding, and creating
-                digital experiences that make a difference.
-                Always curious, always learning, always building.
-            </p>
-
-            <div class="hero-actions">
-                <a href="#projects" class="primary-button">Explore My Work ↗</a>
-                <a href="#about" class="secondary-button">More About Me</a>
-            </div>
-
-            <div class="hero-socials">
-                <a
-                    id="heroGithub"
-                    href="https://github.com/leonardooscarhulu-png"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    GitHub ↗
-                </a>
-
-                <a href="#contact">Contact ↗</a>
-            </div>
-
-        </div>
-
-        <div class="hero-visual">
-
-            <div class="decor decor-one"></div>
-            <div class="decor decor-two"></div>
-
-            <div class="profile-placeholder" id="heroProfile">
-
-                <img
-                    id="profileImage"
-                    src="profile.jpg"
-                    alt="Foto profil Leonardo Oscar Hulu"
-                    style="display:none;"
-                >
-
-                <div class="profile-fallback" id="profileFallback">
-                    <span class="profile-icon">✳</span>
-                    <p>YOUR PHOTO<br>GOES HERE</p>
-                    <small>Photo is optional</small>
-                </div>
-
-            </div>
-
-            <div class="floating-card">
-                <span>✦</span>
-                <div>
-                    <strong>Creative Mind</strong>
-                    <small>Always learning & growing</small>
-                </div>
-            </div>
-
-            <div class="hero-number">01 / PORTFOLIO</div>
-
-        </div>
-
-    </section>
-
-    <section class="about section" id="about">
-
-        <div class="section-heading">
-            <span class="section-label">01 — ABOUT ME</span>
-            <h2>A little bit<br>about <span>myself.</span></h2>
-        </div>
-
-        <div class="about-content">
-
+    <section class="login-wrapper" id="loginView">
+        <div class="login-card">
+            <div class="card-icon">🔐</div>
+            <h1>Admin Login</h1>
             <p>
-                Hello! I'm
-                <strong id="aboutName">Leonardo Oscar Hulu</strong>,
-                an Informatics student at Universitas Prima Indonesia.
-                I have an interest in software development,
-                web technology, and exploring new things in IT.
+                Masuk menggunakan akun admin untuk mengelola
+                profil, sertifikat, dan project portofolio.
             </p>
 
-            <p id="aboutDescription">
-                I believe that every project is an opportunity
-                to learn, improve my skills, and turn ideas
-                into something useful.
-            </p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Admin</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Masukkan email"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
 
-            <div class="education-card">
-                <span>EDUCATION</span>
-                <h3>Universitas Prima Indonesia</h3>
-                <p>Faculty of Science and Technology</p>
-                <p>Informatics Engineering</p>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button class="button" type="submit" id="loginButton">
+                    Masuk ke Dashboard →
+                </button>
+
+                <div class="message" id="loginMessage"></div>
+            </form>
+        </div>
+    </section>
+
+    <section id="adminView" class="hidden">
+
+        <div class="user-bar">
+            <div>
+                <strong>Dashboard Admin</strong><br>
+                <small id="loggedInEmail"></small>
             </div>
 
+            <button class="button secondary" id="logoutButton">
+                Keluar
+            </button>
         </div>
 
-    </section>
+        <section id="homePanel">
 
-    <section class="skills section" id="skills">
+            <div class="welcome">
+                <small>PORTFOLIO MANAGEMENT</small>
+                <h1>Admin Dashboard</h1>
+                <p>
+                    Selamat datang. Kelola seluruh informasi portofolio
+                    melalui dashboard ini.
+                </p>
 
-        <div class="section-heading">
-            <span class="section-label">02 — MY SKILLS</span>
-            <h2>Tools I use to<br><span>create things.</span></h2>
-        </div>
-
-        <div class="skills-grid">
-            <div class="skill-card">HTML & CSS <span>01</span></div>
-            <div class="skill-card">JavaScript <span>02</span></div>
-            <div class="skill-card">PHP & Laravel <span>03</span></div>
-            <div class="skill-card">Python <span>04</span></div>
-            <div class="skill-card">VB.NET <span>05</span></div>
-            <div class="skill-card">SQL Server <span>06</span></div>
-        </div>
-
-    </section>
-
-    <section class="projects section" id="projects">
-
-        <div class="section-heading">
-            <span class="section-label">03 — SELECTED WORK</span>
-            <h2>Things I've<br><span>been building.</span></h2>
-        </div>
-
-        <div class="projects-grid" id="projectsGrid">
-
-            <article class="project-card project-green">
-                <span class="project-number">PROJECT 01</span>
-                <div class="project-symbol">⌘</div>
-                <h3>Online Shop</h3>
-                <p>Web-based e-commerce application using Laravel and Vue.</p>
-                <div class="project-tags">Laravel · Vue 3 · Tailwind CSS</div>
-            </article>
-
-            <article class="project-card project-blue">
-                <span class="project-number">PROJECT 02</span>
-                <div class="project-symbol">⛓</div>
-                <h3>Blockchain App</h3>
-                <p>A blockchain learning project built with Python and Flask.</p>
-                <div class="project-tags">Python · Flask · Blockchain</div>
-            </article>
-
-            <article class="project-card project-cream">
-                <span class="project-number">PROJECT 03</span>
-                <div class="project-symbol">▣</div>
-                <h3>Cinema Ticket System</h3>
-                <p>A desktop ticket management application.</p>
-                <div class="project-tags">VB.NET · SQL Server</div>
-            </article>
-
-        </div>
-
-    </section>
-
-    <section class="certificates section" id="certificates">
-
-        <div class="section-heading">
-            <span class="section-label">04 — CERTIFICATES</span>
-            <h2>Learning never<br><span>stops.</span></h2>
-        </div>
-
-        <div id="certificateContent">
-
-            <div class="certificate-placeholder">
-                <span>✦</span>
-                <h3>My Learning Journey</h3>
-                <p>My Dicoding certificates and other achievements will be displayed here.</p>
+                <div class="status">
+                    <span class="dot"></span>
+                    Supabase Connected
+                </div>
             </div>
 
-        </div>
+            <h2 class="section-title">Kelola Portofolio</h2>
 
-    </section>
+            <div class="grid">
 
-    <section class="contact section" id="contact">
+                <article class="card">
+                    <div class="card-icon">👤</div>
+                    <h3>Edit Profile</h3>
+                    <p>Ubah informasi pribadi dan foto profil.</p>
+                    <button class="button" onclick="openPanel('profilePanel')">
+                        Edit Profile →
+                    </button>
+                </article>
 
-        <span class="section-label">05 — GET IN TOUCH</span>
+                <article class="card">
+                    <div class="card-icon">🏆</div>
+                    <h3>Kelola Sertifikat</h3>
+                    <p>Tambah, lihat, dan hapus sertifikat.</p>
+                    <button class="button blue" onclick="openPanel('certificatePanel')">
+                        Kelola Sertifikat →
+                    </button>
+                </article>
 
-        <h2>Have an idea?<br>Let's <span>connect.</span></h2>
+                <article class="card">
+                    <div class="card-icon">💻</div>
+                    <h3>Kelola Project</h3>
+                    <p>Tambahkan project dan teknologi yang digunakan.</p>
+                    <button class="button" onclick="openPanel('projectPanel')">
+                        Kelola Project →
+                    </button>
+                </article>
 
-        <p>
-            I'm always open to learning,
-            collaboration, and new opportunities.
-        </p>
+            </div>
 
-        <a
-            href="mailto:your-email@example.com"
-            class="primary-button"
-            id="contactEmail"
-        >
-            Send Me an Email ↗
-        </a>
+            <div class="notice">
+                Perubahan yang berhasil disimpan di Supabase akan
+                menjadi sumber data terbaru untuk halaman portofolio.
+            </div>
+
+        </section>
+
+        <section class="panel" id="profilePanel">
+
+            <div class="panel-heading">
+                <h2>Edit Profile</h2>
+                <p>Perbarui informasi dan foto profil portofoliomu.</p>
+            </div>
+
+            <form id="profileForm">
+
+                <div class="form-group">
+                    <label>Foto Profil</label>
+
+                    <div class="upload-area" id="profileUploadArea">
+                        <input type="file" id="profilePhoto" accept="image/*">
+
+                        <div class="upload-icon">☁️</div>
+                        <h3>Drag & Drop Foto di Sini</h3>
+                        <p>
+                            atau <strong>klik untuk memilih foto</strong><br>
+                            dari komputer atau folder Downloads.
+                        </p>
+                        <p>Format gambar apa pun yang didukung browser. Maksimal 20 MB.</p>
+                    </div>
+
+                    <div class="preview-box" id="profilePreviewBox">
+                        <img id="profilePreview" alt="Preview foto profil">
+                        <div class="preview-info">
+                            <strong id="profileFileName"></strong>
+                            <small id="profileFileSize"></small>
+                        </div>
+                    </div>
+
+                    <div class="preview-box" id="currentPhotoBox">
+                        <img id="currentPhoto" alt="Foto profil saat ini">
+                        <div class="preview-info">
+                            <strong>Foto profil saat ini</strong>
+                            <small id="currentPhotoPath"></small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="profileName">Nama Lengkap</label>
+                        <input id="profileName" type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileRole">Profesi</label>
+                        <input id="profileRole" type="text">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="profileDescription">Deskripsi</label>
+                        <textarea id="profileDescription"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileLocation">Lokasi</label>
+                        <input id="profileLocation" type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileEmail">Email</label>
+                        <input id="profileEmail" type="email">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="profileGithub">Link GitHub</label>
+                        <input id="profileGithub" type="url">
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button class="button" type="submit" id="profileSaveButton">
+                        Simpan Perubahan
+                    </button>
+
+                    <button class="button secondary" type="button" onclick="goHome()">
+                        Kembali
+                    </button>
+                </div>
+
+                <div class="message" id="profileMessage"></div>
+
+            </form>
+        </section>
+
+        <section class="panel" id="certificatePanel">
+
+            <div class="panel-heading">
+                <h2>Kelola Sertifikat</h2>
+                <p>Tambahkan sertifikat dengan format file apa pun yang diperlukan.</p>
+            </div>
+
+            <form id="certificateForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="certificateTitle">Nama Sertifikat</label>
+                        <input id="certificateTitle" type="text"
+                            placeholder="Contoh: Belajar Dasar Pemrograman Web"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="certificateIssuer">Penerbit</label>
+                        <input id="certificateIssuer" type="text"
+                            placeholder="Contoh: Dicoding">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="certificateDate">Tanggal Terbit</label>
+                        <input id="certificateDate" type="date">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="certificateLink">Link Validasi (opsional)</label>
+                        <input id="certificateLink" type="url"
+                            placeholder="https://...">
+                    </div>
+
+                    <div class="form-group full">
+                        <label>File Sertifikat</label>
+
+                        <div class="upload-area" id="certificateUploadArea">
+                            <input type="file" id="certificateFile">
+
+                            <div class="upload-icon">📄</div>
+                            <h3>Pilih atau Seret File Sertifikat</h3>
+                            <p>
+                                PDF, JPG, PNG, DOCX, PPTX dan format lainnya.
+                            </p>
+                            <p>Maksimal 20 MB.</p>
+                        </div>
+
+                        <div class="message" id="certificateFileMessage"></div>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button class="button blue" type="submit" id="certificateSaveButton">
+                        Tambahkan Sertifikat
+                    </button>
+
+                    <button class="button secondary" type="button" onclick="goHome()">
+                        Kembali
+                    </button>
+                </div>
+
+                <div class="message" id="certificateMessage"></div>
+            </form>
+
+            <h3 style="margin-top:30px;color:var(--green-dark)">
+                Sertifikat Tersimpan
+            </h3>
+
+            <div class="record-list" id="certificateList"></div>
+        </section>
+
+        <section class="panel" id="projectPanel">
+
+            <div class="panel-heading">
+                <h2>Kelola Project</h2>
+                <p>Tambahkan project yang ingin kamu tampilkan di portofolio.</p>
+            </div>
+
+            <form id="projectForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="projectTitle">Nama Project</label>
+                        <input id="projectTitle" type="text"
+                            placeholder="Nama project" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectTechnologies">Teknologi</label>
+                        <input id="projectTechnologies" type="text"
+                            placeholder="HTML, CSS, JavaScript">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="projectDescription">Deskripsi Project</label>
+                        <textarea id="projectDescription"></textarea>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="projectLink">Link Project / Repository</label>
+                        <input id="projectLink" type="url"
+                            placeholder="https://github.com/...">
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Gambar Project (opsional)</label>
+
+                        <div class="upload-area" id="projectUploadArea">
+                            <input type="file" id="projectImage" accept="image/*">
+
+                            <div class="upload-icon">🖼️</div>
+                            <h3>Pilih Gambar Project</h3>
+                            <p>JPG, PNG, WEBP dan format gambar lainnya. Maksimal 20 MB.</p>
+                        </div>
+
+                        <div class="message" id="projectFileMessage"></div>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button class="button" type="submit" id="projectSaveButton">
+                        Tambahkan Project
+                    </button>
+
+                    <button class="button secondary" type="button" onclick="goHome()">
+                        Kembali
+                    </button>
+                </div>
+
+                <div class="message" id="projectMessage"></div>
+            </form>
+
+            <h3 style="margin-top:30px;color:var(--green-dark)">
+                Project Tersimpan
+            </h3>
+
+            <div class="record-list" id="projectList"></div>
+        </section>
 
     </section>
 
 </main>
 
 <footer>
-    <a href="#home" class="logo">LOH<span>.</span></a>
-
-    <p>
-        Designed & built by
-        <span id="footerName">Leonardo Oscar Hulu</span>
-        © <span id="currentYear">2026</span>
-    </p>
-
-    <a href="#home">Back to top ↑</a>
+    © <span id="currentYear"></span> Leonardo Oscar Hulu. All Rights Reserved.
 </footer>
 
-<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 
 <script>
-    function getAssetPath(path) {
+    const db = window.supabaseClient;
+
+    let selectedProfilePhoto = null;
+    let selectedCertificateFile = null;
+    let selectedProjectImage = null;
+    let currentProfile = null;
+    let currentSession = null;
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+    const loginView = document.getElementById("loginView");
+    const adminView = document.getElementById("adminView");
+    const homePanel = document.getElementById("homePanel");
+
+    function showMessage(elementId, message, isError = false) {
+        const element = document.getElementById(elementId);
+
+        element.textContent = message;
+        element.classList.add("show");
+        element.classList.toggle("error", isError);
+    }
+
+    function hideMessage(elementId) {
+        document.getElementById(elementId).classList.remove("show");
+    }
+
+    function openPanel(panelId) {
+        homePanel.classList.add("hidden");
+
+        document.querySelectorAll(".panel").forEach(panel => {
+            panel.classList.remove("active");
+        });
+
+        document.getElementById(panelId).classList.add("active");
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+        document.querySelectorAll(".panel").forEach(panel => {
+            panel.classList.remove("active");
+        });
+
+        homePanel.classList.remove("hidden");
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getPublicUrl(path) {
         if (!path) return "";
 
-        const value = String(path).trim();
+        const result = db.storage
+            .from("portfolio-files")
+            .getPublicUrl(path);
 
-        if (/^https?:\/\//i.test(value) || /^data:/i.test(value)) {
-            return value;
-        }
-
-        return value
-            .split("/")
-            .map(part => encodeURIComponent(part))
-            .join("/");
+        return result.data.publicUrl;
     }
 
-    function createElement(tag, className, content) {
-        const element = document.createElement(tag);
-
-        if (className) {
-            element.className = className;
-        }
-
-        if (content !== undefined) {
-            element.textContent = content;
-        }
-
-        return element;
+    function createStoragePath(folder, file) {
+        return folder + "/" + Date.now() + "-" + crypto.randomUUID() +
+            "-" + file.name;
     }
 
-    async function loadPortfolio() {
-        try {
-            const response = await fetch(
-                "portfolio-data.json?v=" + Date.now(),
-                { cache: "no-store" }
+    async function uploadFile(file, folder) {
+        if (!file) return null;
+
+        if (file.size > 20 * 1024 * 1024) {
+            throw new Error("Ukuran file maksimal 20 MB.");
+        }
+
+        const path = createStoragePath(folder, file);
+
+        const { data, error } = await db.storage
+            .from("portfolio-files")
+            .upload(path, file, {
+                cacheControl: "3600",
+                upsert: false,
+                contentType: file.type || "application/octet-stream"
+            });
+
+        if (error) throw error;
+
+        return data.path;
+    }
+
+    async function removeFile(path) {
+        if (!path) return;
+
+        const { error } = await db.storage
+            .from("portfolio-files")
+            .remove([path]);
+
+        if (error) {
+            console.error("Gagal menghapus file:", error.message);
+        }
+    }
+
+    async function checkAdminSession() {
+        if (!db) {
+            showMessage(
+                "loginMessage",
+                "Supabase belum terhubung. Periksa supabase-config.js dan urutan script.",
+                true
             );
-
-            if (!response.ok) {
-                throw new Error("portfolio-data.json tidak ditemukan.");
-            }
-
-            const data = await response.json();
-
-            loadProfile(data.profile || {});
-            renderProjects(data.projects || []);
-            renderCertificates(data.certificates || []);
-
-        } catch (error) {
-            console.error("Gagal memuat data portofolio:", error);
-        }
-    }
-
-    function loadProfile(profile) {
-
-        const fullName = profile.name || "Leonardo Oscar Hulu";
-        const nameParts = fullName.trim().split(/\s+/);
-
-        const firstName = nameParts.shift() || "Leonardo";
-        const lastName = nameParts.join(" ");
-
-        const firstElement = document.getElementById("heroFirstName");
-        const lastElement = document.getElementById("heroLastName");
-        const nameBreak = document.getElementById("heroNameBreak");
-
-        firstElement.dataset.text = firstName;
-        firstElement.textContent = firstName;
-
-        lastElement.dataset.text = lastName ? lastName + "." : "";
-        lastElement.textContent = lastName ? lastName + "." : "";
-
-        lastElement.style.display = lastName ? "inline" : "none";
-        nameBreak.style.display = lastName ? "block" : "none";
-
-        document.getElementById("aboutName").textContent = fullName;
-        document.getElementById("footerName").textContent = fullName;
-
-        if (profile.description) {
-            document.getElementById("heroDescription").textContent =
-                profile.description;
-
-            document.getElementById("aboutDescription").textContent =
-                profile.description;
-        }
-
-        if (profile.github) {
-            document.getElementById("heroGithub").href = profile.github;
-        }
-
-        const emailButton = document.getElementById("contactEmail");
-
-        if (profile.email) {
-            emailButton.href = "mailto:" + profile.email;
-            emailButton.style.display = "inline-flex";
-        } else {
-            emailButton.style.display = "none";
-        }
-
-        loadProfilePhoto(profile.photo);
-    }
-
-    function loadProfilePhoto(photo) {
-
-        const image = document.getElementById("profileImage");
-        const fallback = document.getElementById("profileFallback");
-
-        image.style.display = "none";
-        fallback.style.display = "flex";
-
-        if (!photo) {
             return;
         }
 
-        image.onload = function () {
-            image.style.display = "block";
-            fallback.style.display = "none";
-        };
+        const { data, error } = await db.auth.getSession();
 
-        image.onerror = function () {
-            image.style.display = "none";
-            fallback.style.display = "flex";
-
-            console.error("Foto profil tidak ditemukan:", photo);
-        };
-
-        image.src = getAssetPath(photo) + "?v=" + Date.now();
-    }
-
-    function renderProjects(projects) {
-
-        if (!Array.isArray(projects) || projects.length === 0) {
+        if (error) {
+            showMessage("loginMessage", error.message, true);
             return;
         }
 
-        const container = document.getElementById("projectsGrid");
-        container.replaceChildren();
+        if (data.session) {
+            await enterDashboard(data.session);
+        }
+    }
 
-        const colors = [
-            "project-green",
-            "project-blue",
-            "project-cream"
-        ];
+    async function enterDashboard(session) {
+        currentSession = session;
 
-        projects.forEach((project, index) => {
+        loginView.classList.add("hidden");
+        adminView.classList.remove("hidden");
 
-            const card = createElement(
-                "article",
-                "project-card " + colors[index % colors.length]
-            );
+        document.getElementById("loggedInEmail").textContent =
+            session.user.email || "Admin";
 
-            card.appendChild(
-                createElement(
-                    "span",
-                    "project-number",
-                    "PROJECT " + String(index + 1).padStart(2, "0")
-                )
-            );
+        goHome();
 
-            card.appendChild(
-                createElement("div", "project-symbol", "⌘")
-            );
+        await loadProfile();
+        await loadCertificates();
+        await loadProjects();
+    }
 
-            card.appendChild(
-                createElement(
-                    "h3",
-                    "",
-                    project.title || project.name || "Project"
-                )
-            );
+    document.getElementById("loginForm")
+        .addEventListener("submit", async event => {
 
-            card.appendChild(
-                createElement(
-                    "p",
-                    "",
-                    project.description || ""
-                )
-            );
+            event.preventDefault();
 
-            const technologies = Array.isArray(project.technologies)
-                ? project.technologies.join(" · ")
-                : (project.technologies || project.tech || "");
-
-            card.appendChild(
-                createElement("div", "project-tags", technologies)
-            );
-
-            if (project.link || project.url) {
-
-                const link = createElement(
-                    "a",
-                    "project-dynamic-link",
-                    "View Project ↗"
+            if (!db) {
+                showMessage(
+                    "loginMessage",
+                    "Supabase belum terhubung. Periksa konfigurasi.",
+                    true
                 );
-
-                link.href = project.link || project.url;
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-
-                card.appendChild(link);
+                return;
             }
 
-            container.appendChild(card);
+            const button = document.getElementById("loginButton");
+
+            button.disabled = true;
+            button.textContent = "Memproses...";
+
+            hideMessage("loginMessage");
+
+            try {
+                const email = document.getElementById("loginEmail").value.trim();
+                const password = document.getElementById("loginPassword").value;
+
+                const { data, error } = await db.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+                if (error) throw error;
+
+                await enterDashboard(data.session);
+
+            } catch (error) {
+                showMessage(
+                    "loginMessage",
+                    error.message || "Login gagal.",
+                    true
+                );
+            } finally {
+                button.disabled = false;
+                button.textContent = "Masuk ke Dashboard →";
+            }
+        });
+
+    document.getElementById("logoutButton")
+        .addEventListener("click", async () => {
+
+            const { error } = await db.auth.signOut();
+
+            if (error) {
+                alert(error.message);
+                return;
+            }
+
+            currentSession = null;
+            adminView.classList.add("hidden");
+            loginView.classList.remove("hidden");
+
+            document.getElementById("loginPassword").value = "";
+            goHome();
+        });
+
+    function setupUpload(areaId, inputId, callback) {
+        const area = document.getElementById(areaId);
+        const input = document.getElementById(inputId);
+
+        area.addEventListener("click", () => input.click());
+
+        input.addEventListener("change", event => {
+            callback(event.target.files[0]);
+        });
+
+        ["dragenter", "dragover"].forEach(eventName => {
+            area.addEventListener(eventName, event => {
+                event.preventDefault();
+                area.classList.add("dragover");
+            });
+        });
+
+        ["dragleave", "drop"].forEach(eventName => {
+            area.addEventListener(eventName, event => {
+                event.preventDefault();
+                area.classList.remove("dragover");
+            });
+        });
+
+        area.addEventListener("drop", event => {
+            callback(event.dataTransfer.files[0]);
         });
     }
 
-    function renderCertificates(certificates) {
+    setupUpload("profileUploadArea", "profilePhoto", file => {
+        if (!file) return;
 
-        if (!Array.isArray(certificates) || certificates.length === 0) {
+        if (!file.type.startsWith("image/")) {
+            alert("Foto profil harus menggunakan file gambar.");
             return;
         }
 
-        const container = document.getElementById("certificateContent");
-        container.replaceChildren();
+        if (file.size > 20 * 1024 * 1024) {
+            alert("Ukuran foto maksimal 20 MB.");
+            return;
+        }
 
-        const grid = createElement("div", "certificate-dynamic-grid");
+        selectedProfilePhoto = file;
 
-        certificates.forEach(certificate => {
+        document.getElementById("profilePreview").src =
+            URL.createObjectURL(file);
 
-            const card = createElement(
-                "article",
-                "certificate-dynamic-card"
-            );
+        document.getElementById("profileFileName").textContent =
+            file.name;
 
-            card.appendChild(
-                createElement("div", "certificate-dynamic-icon", "🏆")
-            );
+        document.getElementById("profileFileSize").textContent =
+            (file.size / 1024 / 1024).toFixed(2) + " MB";
 
-            card.appendChild(
-                createElement(
-                    "h3",
-                    "",
-                    certificate.title || "Certificate"
-                )
-            );
+        document.getElementById("profilePreviewBox")
+            .classList.add("show");
 
-            const detail = [
-                certificate.issuer || "",
-                certificate.date || ""
-            ].filter(Boolean).join(" · ");
+        hideMessage("profileMessage");
+    });
 
-            card.appendChild(
-                createElement("p", "", detail || "Certificate Achievement")
-            );
+    setupUpload("certificateUploadArea", "certificateFile", file => {
+        if (!file) return;
 
-            const file = certificate.file;
+        if (file.size > 20 * 1024 * 1024) {
+            alert("Ukuran sertifikat maksimal 20 MB.");
+            return;
+        }
 
-            if (file) {
+        selectedCertificateFile = file;
 
-                const link = createElement(
-                    "a",
-                    "certificate-dynamic-link",
-                    "View Certificate ↗"
-                );
+        showMessage(
+            "certificateFileMessage",
+            "File dipilih: " + file.name +
+            " (" + (file.size / 1024 / 1024).toFixed(2) + " MB)"
+        );
+    });
 
-                link.href = getAssetPath(file);
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
+    setupUpload("projectUploadArea", "projectImage", file => {
+        if (!file) return;
 
-                card.appendChild(link);
+        if (!file.type.startsWith("image/")) {
+            alert("Gambar project harus berupa file gambar.");
+            return;
+        }
 
-            } else if (certificate.link) {
+        if (file.size > 20 * 1024 * 1024) {
+            alert("Ukuran gambar maksimal 20 MB.");
+            return;
+        }
 
-                const link = createElement(
-                    "a",
-                    "certificate-dynamic-link",
-                    "View Certificate ↗"
-                );
+        selectedProjectImage = file;
 
-                link.href = certificate.link;
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
+        showMessage(
+            "projectFileMessage",
+            "Gambar dipilih: " + file.name
+        );
+    });
 
-                card.appendChild(link);
-            }
+    async function loadProfile() {
+        const { data, error } = await db
+            .from("portfolio_profile")
+            .select("*")
+            .eq("id", 1)
+            .maybeSingle();
 
-            grid.appendChild(card);
-        });
+        if (error) {
+            showMessage("profileMessage", error.message, true);
+            return;
+        }
 
-        container.appendChild(grid);
+        currentProfile = data || {};
+
+        document.getElementById("profileName").value =
+            data?.name || "Leonardo Oscar Hulu";
+
+        document.getElementById("profileRole").value =
+            data?.role || "Informatics Student";
+
+        document.getElementById("profileDescription").value =
+            data?.description || "";
+
+        document.getElementById("profileLocation").value =
+            data?.location || "Medan, Indonesia";
+
+        document.getElementById("profileEmail").value =
+            data?.email || "";
+
+        document.getElementById("profileGithub").value =
+            data?.github || "https://github.com/leonardooscarhulu-png";
+
+        if (data?.photo_path) {
+            document.getElementById("currentPhoto").src =
+                getPublicUrl(data.photo_path);
+
+            document.getElementById("currentPhotoPath").textContent =
+                data.photo_path;
+
+            document.getElementById("currentPhotoBox")
+                .classList.add("show");
+        }
     }
 
-    loadPortfolio();
+    document.getElementById("profileForm")
+        .addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            const button = document.getElementById("profileSaveButton");
+
+            button.disabled = true;
+            button.textContent = "Menyimpan...";
+
+            hideMessage("profileMessage");
+
+            let uploadedPath = null;
+
+            try {
+                if (selectedProfilePhoto) {
+                    uploadedPath = await uploadFile(
+                        selectedProfilePhoto,
+                        "profiles"
+                    );
+                }
+
+                const profile = {
+                    id: 1,
+                    name: document.getElementById("profileName").value.trim(),
+                    role: document.getElementById("profileRole").value.trim(),
+                    description: document.getElementById("profileDescription").value.trim(),
+                    location: document.getElementById("profileLocation").value.trim(),
+                    email: document.getElementById("profileEmail").value.trim(),
+                    github: document.getElementById("profileGithub").value.trim(),
+                    photo_path: uploadedPath || currentProfile?.photo_path || "",
+                    updated_at: new Date().toISOString()
+                };
+
+                const { error } = await db
+                    .from("portfolio_profile")
+                    .upsert(profile, { onConflict: "id" });
+
+                if (error) throw error;
+
+                currentProfile = profile;
+                selectedProfilePhoto = null;
+
+                document.getElementById("profilePhoto").value = "";
+
+                if (uploadedPath) {
+                    document.getElementById("currentPhoto").src =
+                        getPublicUrl(uploadedPath);
+
+                    document.getElementById("currentPhotoPath").textContent =
+                        uploadedPath;
+
+                    document.getElementById("currentPhotoBox")
+                        .classList.add("show");
+
+                    document.getElementById("profilePreviewBox")
+                        .classList.remove("show");
+                }
+
+                showMessage(
+                    "profileMessage",
+                    "Profil berhasil disimpan ke Supabase. Halaman utama akan membaca data terbaru setelah kita menghubungkannya."
+                );
+
+            } catch (error) {
+                if (uploadedPath) await removeFile(uploadedPath);
+
+                showMessage(
+                    "profileMessage",
+                    error.message || "Gagal menyimpan profil.",
+                    true
+                );
+            } finally {
+                button.disabled = false;
+                button.textContent = "Simpan Perubahan";
+            }
+        });
+
+    async function loadCertificates() {
+        const { data, error } = await db
+            .from("certificates")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            showMessage("certificateMessage", error.message, true);
+            return;
+        }
+
+        renderRecords("certificateList", data || [], "certificate");
+    }
+
+    document.getElementById("certificateForm")
+        .addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            if (!selectedCertificateFile) {
+                showMessage(
+                    "certificateMessage",
+                    "Pilih file sertifikat terlebih dahulu.",
+                    true
+                );
+                return;
+            }
+
+            const button = document.getElementById("certificateSaveButton");
+
+            button.disabled = true;
+            button.textContent = "Mengunggah...";
+
+            let uploadedPath = null;
+
+            try {
+                uploadedPath = await uploadFile(
+                    selectedCertificateFile,
+                    "certificates"
+                );
+
+                const certificate = {
+                    title: document.getElementById("certificateTitle").value.trim(),
+                    issuer: document.getElementById("certificateIssuer").value.trim(),
+                    issued_at: document.getElementById("certificateDate").value || null,
+                    description: "",
+                    credential_url: document.getElementById("certificateLink").value.trim(),
+                    file_path: uploadedPath
+                };
+
+                const { error } = await db
+                    .from("certificates")
+                    .insert(certificate);
+
+                if (error) throw error;
+
+                document.getElementById("certificateForm").reset();
+                selectedCertificateFile = null;
+
+                showMessage(
+                    "certificateMessage",
+                    "Sertifikat berhasil diunggah dan disimpan."
+                );
+
+                document.getElementById("certificateFileMessage")
+                    .classList.remove("show");
+
+                await loadCertificates();
+
+            } catch (error) {
+                if (uploadedPath) await removeFile(uploadedPath);
+
+                showMessage(
+                    "certificateMessage",
+                    error.message || "Gagal menyimpan sertifikat.",
+                    true
+                );
+            } finally {
+                button.disabled = false;
+                button.textContent = "Tambahkan Sertifikat";
+            }
+        });
+
+    async function loadProjects() {
+        const { data, error } = await db
+            .from("projects")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            showMessage("projectMessage", error.message, true);
+            return;
+        }
+
+        renderRecords("projectList", data || [], "project");
+    }
+
+    document.getElementById("projectForm")
+        .addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            const button = document.getElementById("projectSaveButton");
+
+            button.disabled = true;
+            button.textContent = "Menyimpan...";
+
+            let uploadedPath = null;
+
+            try {
+                if (selectedProjectImage) {
+                    uploadedPath = await uploadFile(
+                        selectedProjectImage,
+                        "projects"
+                    );
+                }
+
+                const technologies = document
+                    .getElementById("projectTechnologies")
+                    .value.split(",")
+                    .map(item => item.trim())
+                    .filter(Boolean);
+
+                const project = {
+                    title: document.getElementById("projectTitle").value.trim(),
+                    description: document.getElementById("projectDescription").value.trim(),
+                    technologies,
+                    project_url: document.getElementById("projectLink").value.trim(),
+                    image_path: uploadedPath || ""
+                };
+
+                const { error } = await db
+                    .from("projects")
+                    .insert(project);
+
+                if (error) throw error;
+
+                document.getElementById("projectForm").reset();
+                selectedProjectImage = null;
+
+                showMessage(
+                    "projectMessage",
+                    "Project berhasil disimpan."
+                );
+
+                document.getElementById("projectFileMessage")
+                    .classList.remove("show");
+
+                await loadProjects();
+
+            } catch (error) {
+                if (uploadedPath) await removeFile(uploadedPath);
+
+                showMessage(
+                    "projectMessage",
+                    error.message || "Gagal menyimpan project.",
+                    true
+                );
+            } finally {
+                button.disabled = false;
+                button.textContent = "Tambahkan Project";
+            }
+        });
+
+    function renderRecords(containerId, records, type) {
+        const container = document.getElementById(containerId);
+
+        container.replaceChildren();
+
+        if (!records.length) {
+            const empty = document.createElement("div");
+            empty.className = "empty-state";
+            empty.textContent = type === "certificate"
+                ? "Belum ada sertifikat yang ditambahkan."
+                : "Belum ada project yang ditambahkan.";
+
+            container.appendChild(empty);
+            return;
+        }
+
+        records.forEach(record => {
+            const item = document.createElement("div");
+            item.className = "record-item";
+
+            const info = document.createElement("div");
+            info.className = "record-info";
+
+            const title = document.createElement("strong");
+            title.textContent = record.title;
+
+            const detail = document.createElement("small");
+
+            if (type === "certificate") {
+                detail.textContent =
+                    (record.issuer || "Penerbit tidak diisi") +
+                    " · " +
+                    (record.issued_at || "Tanggal tidak diisi");
+            } else {
+                detail.textContent =
+                    Array.isArray(record.technologies)
+                        ? record.technologies.join(" · ")
+                        : "";
+            }
+
+            info.append(title, detail);
+
+            const actions = document.createElement("div");
+            actions.className = "record-actions";
+
+            const filePath = type === "certificate"
+                ? record.file_path
+                : record.image_path;
+
+            if (filePath) {
+                const view = document.createElement("a");
+                view.className = "button blue";
+                view.href = getPublicUrl(filePath);
+                view.target = "_blank";
+                view.rel = "noopener noreferrer";
+                view.textContent = type === "certificate"
+                    ? "Lihat File"
+                    : "Lihat Gambar";
+
+                actions.appendChild(view);
+            }
+
+            const remove = document.createElement("button");
+            remove.className = "button danger";
+            remove.textContent = "Hapus";
+
+            remove.addEventListener("click", async () => {
+                const confirmed = confirm(
+                    "Apakah kamu yakin ingin menghapus data ini?"
+                );
+
+                if (!confirmed) return;
+
+                const table = type === "certificate"
+                    ? "certificates"
+                    : "projects";
+
+                const { error } = await db
+                    .from(table)
+                    .delete()
+                    .eq("id", record.id);
+
+                if (error) {
+                    alert("Gagal menghapus: " + error.message);
+                    return;
+                }
+
+                if (filePath) {
+                    await removeFile(filePath);
+                }
+
+                if (type === "certificate") {
+                    await loadCertificates();
+                } else {
+                    await loadProjects();
+                }
+            });
+
+            actions.appendChild(remove);
+            item.append(info, actions);
+            container.appendChild(item);
+        });
+    }
+
+    checkAdminSession();
 </script>
 
 </body>
