@@ -1,11 +1,13 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Animasi nama satu per satu
+    document.documentElement.classList.add("js-enabled");
+
+    // Animasi nama
     const animatedNames = document.querySelectorAll(".animated-name");
 
     animatedNames.forEach((element) => {
-        const text = element.dataset.text || "";
+        const text = element.dataset.text || element.textContent;
         element.innerHTML = "";
 
         [...text].forEach((character, index) => {
@@ -74,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Menu navigasi untuk HP
+    // Menu navigasi mobile
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
@@ -90,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Animasi saat halaman digulir
+    // Animasi scroll
     const revealElements = document.querySelectorAll(
         ".section-heading, .about-content, .skill-card, .project-card, .certificate-placeholder"
     );
@@ -124,7 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Tahun otomatis di footer
+    // Tahun otomatis
     const yearElement = document.getElementById("currentYear");
 
     if (yearElement) {
