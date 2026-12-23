@@ -165,8 +165,13 @@ button {
 
 .animated-name .letter {
     display: inline-block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.js-enabled .animated-name .letter {
     opacity: 0;
-    transform: translateY(35px) rotate(5deg);
+    transform: translateY(35px);
     animation: letterReveal 0.65s forwards;
 }
 
@@ -236,12 +241,6 @@ button {
     color: var(--muted);
     border-bottom: 1px solid var(--green);
     padding-bottom: 5px;
-    transition: 0.3s;
-}
-
-.hero-socials a:hover {
-    color: var(--navy);
-    transform: translateY(-3px);
 }
 
 .hero-visual {
@@ -291,13 +290,9 @@ button {
     justify-content: center;
     align-items: center;
     text-align: center;
+    overflow: hidden;
     box-shadow: 0 25px 60px rgba(23, 59, 87, 0.12);
     animation: profileFloat 5s ease-in-out infinite;
-    transition: box-shadow 0.4s;
-}
-
-.profile-placeholder:hover {
-    box-shadow: 0 30px 70px rgba(23, 59, 87, 0.22);
 }
 
 .profile-placeholder img {
@@ -416,12 +411,6 @@ button {
     background: white;
     border-radius: var(--radius);
     border-left: 5px solid var(--blue);
-    transition: 0.3s;
-}
-
-.education-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(38, 59, 43, 0.08);
 }
 
 .education-card span {
@@ -468,7 +457,6 @@ button {
 
 .skill-card:hover {
     transform: translateY(-7px);
-    box-shadow: 0 15px 30px rgba(38, 59, 43, 0.08);
 }
 
 .skill-card span {
@@ -500,7 +488,6 @@ button {
 
 .project-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 18px 35px rgba(38, 59, 43, 0.10);
 }
 
 .project-green {
@@ -557,12 +544,6 @@ button {
     border: 2px dashed #B6C99A;
     border-radius: var(--radius);
     text-align: center;
-    transition: 0.3s;
-}
-
-.certificate-placeholder:hover {
-    background: var(--green-light);
-    border-color: var(--green);
 }
 
 .certificate-placeholder span {
@@ -625,17 +606,10 @@ footer > a:last-child {
 
 /* Scroll reveal */
 
-.section-heading,
-.about-content,
-.skill-card,
-.project-card,
-.certificate-placeholder {
-    transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
 .reveal {
     opacity: 0;
     transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
 .reveal.active {
@@ -648,7 +622,7 @@ footer > a:last-child {
 @keyframes letterReveal {
     to {
         opacity: 1;
-        transform: translateY(0) rotate(0);
+        transform: translateY(0);
     }
 }
 
@@ -724,16 +698,6 @@ footer > a:last-child {
     .projects-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
-    .decor-one {
-        width: 290px;
-        height: 290px;
-    }
-
-    .decor-two {
-        width: 190px;
-        height: 190px;
-    }
 }
 
 @media (max-width: 700px) {
@@ -779,10 +743,6 @@ footer > a:last-child {
     .hero h1 {
         font-size: 65px;
         letter-spacing: -4px;
-    }
-
-    .hero h2 {
-        font-size: 19px;
     }
 
     .hero-visual {
@@ -837,16 +797,6 @@ footer > a:last-child {
     .profile-placeholder {
         width: 235px;
         height: 315px;
-    }
-
-    .decor-one {
-        width: 250px;
-        height: 250px;
-    }
-
-    .decor-two {
-        width: 160px;
-        height: 160px;
     }
 }
 
