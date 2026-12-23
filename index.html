@@ -24,10 +24,6 @@
             object-fit: cover;
         }
 
-        .profile-fallback {
-            display: flex;
-        }
-
         .certificate-dynamic-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -36,7 +32,7 @@
         }
 
         .certificate-dynamic-card {
-            background: white;
+            background: #fff;
             border: 1px solid #e5eadd;
             border-radius: 18px;
             padding: 23px;
@@ -94,15 +90,60 @@
             margin-top: 17px;
         }
 
-        .portfolio-loading {
+        .dynamic-empty {
+            background: #fff;
+            border: 1px solid #e5eadd;
+            border-radius: 16px;
+            padding: 25px;
             color: #68766B;
             text-align: center;
-            padding: 20px;
+            line-height: 1.7;
+        }
+
+        .animated-name .letter {
+            display: inline-block;
+            animation: portfolioNameReveal .65s both;
+        }
+
+        @keyframes portfolioNameReveal {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section.reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .section.reveal.active {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         @media (max-width: 600px) {
             .certificate-dynamic-grid {
                 grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animated-name .letter {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+
+            .section.reveal {
+                opacity: 1;
+                transform: none;
             }
         }
     </style>
@@ -131,6 +172,7 @@
 
 <main>
 
+    <!-- HERO -->
     <section class="hero section reveal" id="home">
 
         <div class="hero-content">
@@ -143,9 +185,9 @@
             <p class="eyebrow">HELLO, I'M</p>
 
             <h1 class="hero-name">
-                <span class="animated-name" id="heroFirstName" data-text="Leonardo">Leonardo</span>
+                <span class="animated-name" id="heroFirstName">Leonardo</span>
                 <br id="heroNameBreak">
-                <span class="animated-name accent" id="heroLastName" data-text="Oscar Hulu.">Oscar Hulu.</span>
+                <span class="animated-name accent" id="heroLastName">Oscar Hulu.</span>
             </h1>
 
             <h2>
@@ -165,10 +207,12 @@
             </div>
 
             <div class="hero-socials">
-                <a id="heroGithub"
-                   href="https://github.com/leonardooscarhulu-png"
-                   target="_blank"
-                   rel="noopener noreferrer">
+                <a
+                    id="heroGithub"
+                    href="https://github.com/leonardooscarhulu-png"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
                     GitHub ↗
                 </a>
 
@@ -184,7 +228,10 @@
 
             <div class="profile-placeholder" id="heroProfile">
 
-                <img id="profileImage" alt="Foto profil Leonardo Oscar Hulu">
+                <img
+                    id="profileImage"
+                    alt="Foto profil Leonardo Oscar Hulu"
+                >
 
                 <div class="profile-fallback" id="profileFallback">
                     <span class="profile-icon">✳</span>
@@ -208,6 +255,7 @@
 
     </section>
 
+    <!-- ABOUT -->
     <section class="about section reveal" id="about">
 
         <div class="section-heading">
@@ -241,6 +289,7 @@
 
     </section>
 
+    <!-- SKILLS -->
     <section class="skills section reveal" id="skills">
 
         <div class="section-heading">
@@ -259,6 +308,7 @@
 
     </section>
 
+    <!-- PROJECTS -->
     <section class="projects section reveal" id="projects">
 
         <div class="section-heading">
@@ -296,6 +346,7 @@
 
     </section>
 
+    <!-- CERTIFICATES -->
     <section class="certificates section reveal" id="certificates">
 
         <div class="section-heading">
@@ -318,6 +369,7 @@
 
     </section>
 
+    <!-- CONTACT -->
     <section class="contact section reveal" id="contact">
 
         <span class="section-label">05 — GET IN TOUCH</span>
@@ -329,9 +381,11 @@
             collaboration, and new opportunities.
         </p>
 
-        <a href="mailto:your-email@example.com"
-           class="primary-button"
-           id="contactEmail">
+        <a
+            href="mailto:your-email@example.com"
+            class="primary-button"
+            id="contactEmail"
+        >
             Send Me an Email ↗
         </a>
 
@@ -351,6 +405,7 @@
     <a href="#home">Back to top ↑</a>
 </footer>
 
+<!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 
@@ -359,41 +414,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const db = window.supabaseClient;
 
-    document.documentElement.classList.add("js-enabled");
-
     document.getElementById("currentYear").textContent =
         new Date().getFullYear();
 
-    // Menu navigasi
+    // NAVIGATION
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
-    menuToggle.addEventListener("click", () => {
-        navLinks.classList.toggle("active");
-        menuToggle.classList.toggle("active");
-    });
-
-    navLinks.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-            navLinks.classList.remove("active");
-            menuToggle.classList.remove("active");
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+            menuToggle.classList.toggle("active");
         });
-    });
 
-    // Animasi scroll
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("active");
-            }
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("active");
+                menuToggle.classList.remove("active");
+            });
         });
-    }, { threshold: 0.15 });
+    }
 
-    document.querySelectorAll(".reveal").forEach(section => {
-        observer.observe(section);
-    });
+    // SCROLL ANIMATION
+    const sections = document.querySelectorAll(".section.reveal");
 
-    // Animasi nama
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                }
+            });
+        }, { threshold: 0.15 });
+
+        sections.forEach(section => observer.observe(section));
+    } else {
+        sections.forEach(section => section.classList.add("active"));
+    }
+
+    // NAME ANIMATION
     let nameTimer;
 
     function animateName(element, text) {
@@ -401,9 +460,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         [...text].forEach((character, index) => {
             const span = document.createElement("span");
+
             span.className = "letter";
             span.textContent = character === " " ? "\u00A0" : character;
             span.style.animationDelay = `${index * 0.08}s`;
+
             element.appendChild(span);
         });
     }
@@ -412,8 +473,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const first = document.getElementById("heroFirstName");
         const last = document.getElementById("heroLastName");
 
-        const firstText = first.dataset.text || "Leonardo";
-        const lastText = last.dataset.text || "Oscar Hulu.";
+        const firstText = first.dataset.name || "Leonardo";
+        const lastText = last.dataset.name || "Oscar Hulu.";
 
         function run() {
             animateName(first, firstText);
@@ -421,11 +482,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         run();
+
         clearInterval(nameTimer);
         nameTimer = setInterval(run, 8000);
     }
 
-    // Animasi mengetik profesi
+    // TYPING ROLE
     let roleTimer;
 
     function startRoleAnimation(mainRole) {
@@ -479,15 +541,18 @@ document.addEventListener("DOMContentLoaded", () => {
         type();
     }
 
+    // STORAGE URL
     function getPublicUrl(path) {
         if (!path || !db) return "";
 
-        return db.storage
+        const { data } = db.storage
             .from("portfolio-files")
-            .getPublicUrl(path).data.publicUrl;
+            .getPublicUrl(path);
+
+        return data.publicUrl;
     }
 
-    // Memuat informasi profil
+    // PROFILE
     async function loadProfile() {
 
         const { data, error } = await db
@@ -508,21 +573,21 @@ document.addEventListener("DOMContentLoaded", () => {
             .trim()
             .split(/\s+/);
 
-        const first = parts.shift() || "Leonardo";
-        const remaining = parts.join(" ");
+        const firstName = parts.shift() || "Leonardo";
+        const remainingName = parts.join(" ");
 
-        const firstElement = document.getElementById("heroFirstName");
-        const lastElement = document.getElementById("heroLastName");
+        const first = document.getElementById("heroFirstName");
+        const last = document.getElementById("heroLastName");
 
-        firstElement.dataset.text = first;
-        lastElement.dataset.text = remaining
-            ? remaining + "."
+        first.dataset.name = firstName;
+        last.dataset.name = remainingName
+            ? remainingName + "."
             : "";
 
-        lastElement.style.display = remaining ? "inline" : "none";
+        last.style.display = remainingName ? "inline" : "none";
 
         document.getElementById("heroNameBreak").style.display =
-            remaining ? "block" : "none";
+            remainingName ? "block" : "none";
 
         document.getElementById("aboutIntro").textContent =
             `Hello! I'm ${data.name}, an Informatics student at Universitas Prima Indonesia. I have an interest in software development, web technology, and exploring new things in IT.`;
@@ -552,7 +617,7 @@ document.addEventListener("DOMContentLoaded", () => {
             contact.style.display = "none";
         }
 
-        // Foto profil
+        // PROFILE PHOTO
         const image = document.getElementById("profileImage");
         const fallback = document.getElementById("profileFallback");
 
@@ -568,7 +633,7 @@ document.addEventListener("DOMContentLoaded", () => {
             image.onerror = () => {
                 image.style.display = "none";
                 fallback.style.display = "flex";
-                console.error("Foto profil tidak ditemukan.");
+                console.error("Foto profil gagal dimuat.");
             };
 
             image.src = getPublicUrl(data.photo_path) +
@@ -579,7 +644,7 @@ document.addEventListener("DOMContentLoaded", () => {
         startRoleAnimation(data.role || "Informatics Student");
     }
 
-    // Memuat project
+    // PROJECTS
     async function loadProjects() {
 
         const { data, error } = await db
@@ -589,7 +654,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (error) throw error;
 
-        if (!data || data.length === 0) return;
+        if (!data || data.length === 0) {
+            return;
+        }
 
         const container = document.getElementById("projectsGrid");
         container.replaceChildren();
@@ -603,6 +670,7 @@ document.addEventListener("DOMContentLoaded", () => {
         data.forEach((project, index) => {
 
             const card = document.createElement("article");
+
             card.className =
                 "project-card " + colors[index % colors.length];
 
@@ -616,16 +684,18 @@ document.addEventListener("DOMContentLoaded", () => {
             symbol.textContent = "⌘";
 
             const title = document.createElement("h3");
-            title.textContent = project.title;
+            title.textContent = project.title || "Project";
 
             card.append(number, symbol, title);
 
             if (project.image_path) {
                 const image = document.createElement("img");
+
                 image.className = "project-dynamic-image";
                 image.src = getPublicUrl(project.image_path);
-                image.alt = project.title;
+                image.alt = project.title || "Project";
                 image.loading = "lazy";
+
                 card.appendChild(image);
             }
 
@@ -642,11 +712,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (project.project_url) {
                 const link = document.createElement("a");
+
                 link.className = "project-dynamic-link";
                 link.href = project.project_url;
                 link.target = "_blank";
                 link.rel = "noopener noreferrer";
                 link.textContent = "View Project ↗";
+
                 card.appendChild(link);
             }
 
@@ -654,7 +726,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Memuat sertifikat
+    // CERTIFICATES
     async function loadCertificates() {
 
         const { data, error } = await db
@@ -664,16 +736,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (error) throw error;
 
-        if (!data || data.length === 0) return;
-
         const container =
             document.getElementById("certificateContent");
 
+        if (!data || data.length === 0) {
+            return;
+        }
+
         container.replaceChildren();
 
-        const grid =
-            document.createElement("div");
-
+        const grid = document.createElement("div");
         grid.className = "certificate-dynamic-grid";
 
         data.forEach(certificate => {
@@ -686,7 +758,7 @@ document.addEventListener("DOMContentLoaded", () => {
             icon.textContent = "🏆";
 
             const title = document.createElement("h3");
-            title.textContent = certificate.title;
+            title.textContent = certificate.title || "Certificate";
 
             const description = document.createElement("p");
 
@@ -719,7 +791,7 @@ document.addEventListener("DOMContentLoaded", () => {
         container.appendChild(grid);
     }
 
-    // Memuat semua data Supabase
+    // LOAD PORTFOLIO
     async function loadPortfolio() {
 
         if (!db) {
@@ -729,21 +801,23 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        try {
-            await Promise.all([
-                loadProfile(),
-                loadProjects(),
-                loadCertificates()
-            ]);
+        const results = await Promise.allSettled([
+            loadProfile(),
+            loadProjects(),
+            loadCertificates()
+        ]);
 
-            console.log("Portfolio berhasil dimuat dari Supabase.");
+        results.forEach((result, index) => {
+            if (result.status === "rejected") {
+                console.error(
+                    ["Profile", "Projects", "Certificates"][index] +
+                    " gagal dimuat:",
+                    result.reason
+                );
+            }
+        });
 
-        } catch (error) {
-            console.error(
-                "Gagal memuat data portofolio:",
-                error.message
-            );
-
+        if (!document.getElementById("heroFirstName").dataset.name) {
             startNameAnimation();
             startRoleAnimation("Informatics Student");
         }
